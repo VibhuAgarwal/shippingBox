@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# Shipping Box
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React + TypeScript + Vite app that calculates shipping costs for boxes and stores them in localStorage.
 
-Currently, two official plugins are available:
+## Quick start — open and run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Clone the repository and open the project folder:
+   - git clone <your-repo-url>
+   - cd shipping-box
 
-## React Compiler
+2. Install dependencies:
+   - npm install
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. Start the dev server:
+   - npm run dev
 
-## Expanding the ESLint configuration
+4. Open the app in your browser:
+   - Visit http://localhost:5173 (Vite default)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Build & preview
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Build for production:
+  - npm run build
+- Preview the production build locally:
+  - npm run preview
+  - Open the shown URL (default http://127.0.0.1:4173)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Files of interest
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- App entry: [`index.html`](index.html) — loads the app.
+- React bootstrap: [`src/main.tsx`](src/main.tsx) — imports the app and [`src/index.css`](src/index.css).
+- App root component: [`App`](src/App.tsx).
+- Components:
+  - [`BoxForm`](src/components/BoxForm.tsx)
+  - [`BoxTable`](src/components/BoxTable.tsx)
+  - [`Navbar`](src/components/Navbar.tsx)
+- Types/constants: [`src/types.ts`](src/types.ts)
+- Vite config: [`vite.config.ts`](vite.config.ts)
+- Tailwind / PostCSS:
+  - [`tailwind.config.js`](tailwind.config.js)
+  - [`postcss.config.js`](postcss.config.js)
+- Project metadata / scripts: [`package.json`](package.json)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Notes for submission
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Ensure you include the repository URL or the zipped project.
+- Verify `npm install` followed by `npm run dev` starts without errors.
+- If using Tailwind, confirm `src/index.css` contains the Tailwind directives (already present) and `postcss.config.js` / `tailwind.config.js` are included.
+- Consider running `npm run build` to confirm the production build completes successfully before submitting.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Troubleshooting
+
+- If CSS (Tailwind) doesn't apply: confirm `src/index.css` is imported by [`src/main.tsx`](src/main.tsx) and `postcss.config.js` exists (it does).
+- Check the terminal where `npm run dev` runs for build/PostCSS errors.
+- Use browser DevTools Network to confirm the compiled CSS is loaded.
